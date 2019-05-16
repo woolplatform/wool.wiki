@@ -81,6 +81,29 @@ WOOL supports if-then-else statements, nested if you really have to. The simple 
 <<endif>>
 ```
 
+## User Interface Actions
+Sometimes you might want to couple some event or action to a statement uttered by a speaker. WOOL supports specifically images, video or generic actions.
+
+The image example:
+
+```
+Robin: And here you can see a picture of a dog.
+<<ui-action type="image" value="dog.png">>
+```
+
+The video example:
+```
+Robin: I would like to show you this cool video I found.
+<<ui-action type="video" value="https://www.youtube.com/watch?v=dQw4w9WgXcQ">>
+```
+
+And the "special action" example:
+```
+Robin: Let me show you something in this book I found.
+<<ui-action type="action" value="OPEN_RECIPE_BOOK">>
+```
+
+In this last example, the contents of the `value` parameter are completely up to you, and up to the user interface developer to interpret.
 
 # Replies
 
