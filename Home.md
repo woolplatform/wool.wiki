@@ -69,7 +69,7 @@ WOOL doesn't care about your markup, if you want to add HTML tags around text, p
 `Robin: Hello <b>$userFirstName</b>, how are you?`
 
 ## Conditionals
-WOOL supports if-then-else statements, nested if you really have to. The simple example:
+WOOL supports if-then-else statements. The simple example:
 
 ```
 <<if $dayPart == "Morning" >>
@@ -79,6 +79,19 @@ WOOL supports if-then-else statements, nested if you really have to. The simple 
 <<else>>
     Robin: Good evening everyone!
 <<endif>>
+```
+
+WOOL also supports nesting these if-statements, if you really have to:
+
+```
+<<if $dayPart == "Morning" >>
+    <<if $userFriendly == true>>
+        Robin: Good morning, sir! How are you today.
+    <<else>>
+        Robin: Mornin'.
+    <<endif>>
+<<elseif $dayPart == "Afternoon" >>
+   ...
 ```
 
 ## User Interface Actions
@@ -130,17 +143,21 @@ Robin: Would you like me to sign you up?
 [[UserInDoubt]]
 ```
 
-## TextInput Replies
+## Input Replies
 You can ask a user to input some text alongside a chosen reply using this syntax:
 
 ```
 Robin: What is your first name?
 
 [[None of your business Robin.|RobinInsulted]]
-[[My name is <<TextInput->$userFirstName>>, why do you ask?|RobinInputGiven]]
+[[My name is <<input type="text" value="$userFirstName" min="5" max="30">>, why do you ask?|RobinInputGiven]]
 ```
 
-The general format of this statement is: (optional)`beforeText`, `<<TextInput->$variableName>>`, (optional)`afterText`.
+The general format of this statement is: (optional)`beforeText`, `InputStatement`, (optional)`afterText`.
+
+Also supported is numeric input:
+
+`[[I am <<input type="numeric" value="$userAge" min="0" max="120">> years old.|RobinInputGiven]]`
 
 ## Setting variables in replies
 Yes, that's something you can do as well, as such:
