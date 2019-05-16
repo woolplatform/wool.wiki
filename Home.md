@@ -13,9 +13,12 @@ We define the following terms
 * Agent - A virtual speaker within a dialogue.
 
 # Basic Nodes
-The basis of the WOOL dialogue language is the definition of Nodes, linked together to form an interactive dialogue.
+The basis of the WOOL dialogue language is the definition of Nodes, linked together to form an interactive dialogue. See the basic example below.
 
 `Robin: Hello, my name is Robin!`
 
 `[[Nice to meet you Robin!|NodeRobin2]]`
+
 `[[Goodbye.|NodeEnd]]`
+
+This Node defines a Statement "_Hello, my name is Robin_", uttered by the Agent "_Robin_" and two possible reply options. When a user selects "_Nice to meet you Robin!_" he will be forwarded to a Node with ID "NodeRobin2", and when he selects "_Goodbye._" he will be forwarded to the Node labelled "NodeEnd".
