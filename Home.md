@@ -88,22 +88,53 @@ The image example:
 
 ```
 Robin: And here you can see a picture of a dog.
-<<ui-action type="image" value="dog.png">>
+<<action type="image" value="dog.png">>
 ```
 
 The video example:
 ```
 Robin: I would like to show you this cool video I found.
-<<ui-action type="video" value="https://www.youtube.com/watch?v=dQw4w9WgXcQ">>
+<<action type="video" value="https://www.youtube.com/watch?v=dQw4w9WgXcQ">>
 ```
 
-And the "special action" example:
+And the "generic action" example:
 ```
 Robin: Let me show you something in this book I found.
-<<ui-action type="action" value="OPEN_RECIPE_BOOK">>
+<<action type="generic" value="OPEN_RECIPE_BOOK">>
 ```
 
 In this last example, the contents of the `value` parameter are completely up to you, and up to the user interface developer to interpret.
 
 # Replies
+Every `Node` can define zero or more (indefinite, but please consult your UI designer) `Reply` options, the different types are defined below.
 
+## Basic
+The standard Reply option defines a "Statement" and "Node Pointer":
+
+`[[Are you sure, Robin?|NodeConfirm]]`
+
+The user should be forwarded to the `Node` labeled `NodeConfirm` when selecting the "_Are you sure, Robin?_" option.
+
+## Anonymous
+You can leave out the statement, but you can only have one of these:
+
+`[[NodeConfirm]]`
+
+This should allow your user to go to the `NodeConfirm` node when selecting e.g. a default "Continue" button, or automatically after some time (up to you UI design). As said, and as obvious, you can not have two of these options in the same `Node`, but you can mix them with Basic replies, as so:
+
+```
+Robin: Would you like me to sign you up?
+
+[[Yes, please do so!|Confirm]]
+[[No, let's not.|Cancel]]
+[[UserInDoubt]]
+```
+## Setting variables in replies
+Yes, that's something you can do as well, as such:
+
+```
+Robin: Do you prefer meat or fish?
+
+[[Meat please.|NodeMeat|<<set $likesMeat to true>>]]
+[[Fish for me.|NodeFish|<<set $likesFish to true>>]]
+```
