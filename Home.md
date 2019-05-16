@@ -12,6 +12,18 @@ We define the following terms
 * Reply - A possible reply that a user of the system can give.
 * Agent - A virtual speaker within a dialogue.
 
+# Node
+A Node consists of two parts, a `header`, and a `body`. 
+
+## Header
+The header contains the following elements
+* title - a `String` that uniquely identifies this `Node` within this `WoolDialogue`.
+* speaker - a `String` that defines the name of the `Agent` speaking in this `Node`.
+* optionalTags - a set of <`String`,`String`> pairs that define optional, additional tags for this node.
+
+## Body
+TEst
+
 # Basic Nodes
 The basis of the WOOL dialogue language is the definition of Nodes, linked together to form an interactive dialogue. See the basic example below.
 
