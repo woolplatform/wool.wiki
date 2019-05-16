@@ -1,0 +1,1 @@
+Copyright © Roessingh Research and Development 2018-2019.
