@@ -21,6 +21,11 @@ The header contains the following elements:
 * `speaker` - a `String` that defines the name of the `Agent` speaking in this `Node`.
 * `optionalTags` - a set of <`String`,`String`> pairs that define optional, additional tags for this node.
 
+`title: Start`
+`speaker: Robin`
+`position: -416,112`
+`color: cyan`
+
 ## Body
 The body of a Node contains at least one Statement and zero or more Replies. A very basic example is given here.
 
