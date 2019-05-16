@@ -50,9 +50,14 @@ In the end, all `Node`s should output something like this:
 `Robin: Hello, how are you?`
 
 ## Including variables
-You can use variables within your statements. Variables start with a `$`-sign and end whenever there is a character other than `a-z A-Z 0-9`.
+You can use variables within your statements. Variables start with a `$`-sign and end whenever there is a character other than `a-z A-Z 0-9`. Don't use special characters including `-` or `_` within variable names okay? Just... don't.
 
 `Robin: Hello $userFirstName, how are you?`
+
+## Setting variables
+Now where does that variable come from you might ask? WOOL allows you to set variables through a specific type of statement:
+
+`<<set $userFirstName to Bob>>`
 
 ## Including markup
 WOOL doesn't care about your markup, if you want to add HTML tags around text, please go ahead. The parser will ignore it.
