@@ -59,10 +59,23 @@ Now where does that variable come from you might ask? WOOL allows you to set var
 
 `<<set $userFirstName to Bob>>`
 
+or, when your value has to contain spaces, surround it with quotes:
+
+`<<set $greetingText to "Good morning U.S.A!">>`
+
 ## Including markup
 WOOL doesn't care about your markup, if you want to add HTML tags around text, please go ahead. The parser will ignore it.
 
 `Robin: Hello <b>$userFirstName</b>, how are you?`
+
+## Conditionals
+WOOL supports if-then-else statements, nested if you really have to. The simple example:
+
+```
+<<if $dayPart == "Morning" >>
+   Robin: Good morning ladies and gentlemen!
+```
+
 
 # Replies
 
