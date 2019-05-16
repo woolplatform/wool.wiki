@@ -12,3 +12,10 @@ We define the following terms
 * Reply - A possible reply that a user of the system can give.
 * Agent - A virtual speaker within a dialogue.
 
+# Basic Nodes
+The basis of the WOOL dialogue language is the definition of Nodes, linked together to form an interactive dialogue.
+
+`Robin: Hello, my name is Robin!
+
+[[Nice to meet you Robin!|NodeRobin2]]
+[[Goodbye.|NodeEnd]]`
