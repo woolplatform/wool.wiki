@@ -21,4 +21,4 @@ The basis of the WOOL dialogue language is the definition of Nodes, linked toget
 
 `[[Goodbye.|NodeEnd]]`
 
-This Node defines a Statement "_Hello, my name is Robin_", uttered by the Agent "_Robin_" and two possible reply options. When a user selects "_Nice to meet you Robin!_" he will be forwarded to a Node with ID "NodeRobin2", and when he selects "_Goodbye._" he will be forwarded to the Node labelled "NodeEnd".
+This Node defines a Statement "_Hello, my name is Robin!_", uttered by the Agent "_Robin_" and two possible reply options. When a user selects "_Nice to meet you Robin!_" he will be forwarded to a Node labeled "`NodeRobin2`", and when he selects "_Goodbye._" he will be forwarded to the Node labeled "`NodeEnd`".
