@@ -115,7 +115,7 @@ The standard Reply option defines a "Statement" and "Node Pointer":
 
 The user should be forwarded to the `Node` labeled `NodeConfirm` when selecting the "_Are you sure, Robin?_" option.
 
-## Anonymous
+## Auto-forward Replies
 You can leave out the statement, but you can only have one of these:
 
 `[[NodeConfirm]]`
@@ -138,3 +138,14 @@ Robin: Do you prefer meat or fish?
 [[Meat please.|NodeMeat|<<set $likesMeat to true>>]]
 [[Fish for me.|NodeFish|<<set $likesFish to true>>]]
 ```
+
+## Linking to other dialogues
+There's only so much you want to put into one WOOL dialogue definition before you start losing track (and/or sanity), so WOOL allows you to link between different dialogue definitions, like so:
+
+```
+Robin: What should we talk about now?
+
+[[Know anything about cars?|CarsDialogue.Start]]
+[[What about fishing?|FishingDialogue.Start]]
+```
+In this example, the first reply option would take the user to the `Node` labeled `Start` of the `Dialogue` labeled `CarsDialogue`. So, in this case, your application should be aware of a file named "CarsDialogue.wool".
