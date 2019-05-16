@@ -16,16 +16,13 @@ We define the following terms
 A Node consists of two parts, a `header`, and a `body`. 
 
 ## Header
-The header contains the following elements
-* title - a `String` that uniquely identifies this `Node` within this `WoolDialogue`.
-* speaker - a `String` that defines the name of the `Agent` speaking in this `Node`.
-* optionalTags - a set of <`String`,`String`> pairs that define optional, additional tags for this node.
+The header contains the following elements:
+* `title` - a `String` that uniquely identifies this `Node` within this `WoolDialogue`.
+* `speaker` - a `String` that defines the name of the `Agent` speaking in this `Node`.
+* `optionalTags` - a set of <`String`,`String`> pairs that define optional, additional tags for this node.
 
 ## Body
-TEst
-
-# Basic Nodes
-The basis of the WOOL dialogue language is the definition of Nodes, linked together to form an interactive dialogue. See the basic example below.
+The body of a Node contains at least one Statement and zero or more Replies. A very basic example is given here.
 
 `Robin: Hello, my name is Robin!`
 
@@ -33,4 +30,4 @@ The basis of the WOOL dialogue language is the definition of Nodes, linked toget
 
 `[[Goodbye.|NodeEnd]]`
 
-This Node defines a Statement "_Hello, my name is Robin!_", uttered by the Agent "_Robin_" and two possible reply options. When a user selects "_Nice to meet you Robin!_" he will be forwarded to a Node labeled "`NodeRobin2`", and when he selects "_Goodbye._" he will be forwarded to the Node labeled "`NodeEnd`".
+This Node defines a `Statement` "_Hello, my name is Robin!_", uttered by the `Agent` "_Robin_" and two possible `Reply` options. When a user selects "_Nice to meet you Robin!_" he will be forwarded to a `Node` labeled "`NodeRobin2`", and when he selects "_Goodbye._" he will be forwarded to the Node labeled "`NodeEnd`".
