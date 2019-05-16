@@ -129,6 +129,19 @@ Robin: Would you like me to sign you up?
 [[No, let's not.|Cancel]]
 [[UserInDoubt]]
 ```
+
+## TextInput Replies
+You can ask a user to input some text alongside a chosen reply using this syntax:
+
+```
+Robin: What is your first name?
+
+[[None of your business Robin.|RobinInsulted]]
+[[My name is <<TextInput->$userFirstName>>, why do you ask?|RobinInputGiven]]
+```
+
+The general format of this statement is: (optional)`beforeText`, `<<TextInput->$variableName>>`, (optional)`afterText`.
+
 ## Setting variables in replies
 Yes, that's something you can do as well, as such:
 
