@@ -15,7 +15,7 @@ We define the following terms
 # Basic Nodes
 The basis of the WOOL dialogue language is the definition of Nodes, linked together to form an interactive dialogue.
 
-`Robin: Hello, my name is Robin!
+`Robin: Hello, my name is Robin!`
 
-[[Nice to meet you Robin!|NodeRobin2]]
-[[Goodbye.|NodeEnd]]`
+`[[Nice to meet you Robin!|NodeRobin2]]`
+`[[Goodbye.|NodeEnd]]`
