@@ -42,6 +42,33 @@ Robin: Hello, my name is Robin!
 
 This Node defines a `Statement` "_Hello, my name is Robin!_", uttered by the `Agent` "_Robin_" and two possible `Reply` options. When a user selects "_Nice to meet you Robin!_" he will be forwarded to a `Node` labeled "`NodeRobin2`", and when he selects "_Goodbye._" he will be forwarded to the Node labeled "`NodeEnd`".
 
+## File Format
+A .wool files consists of a list of concatenated `Nodes` separated by `===` markers. The header and body of the node are separated by the `---` line. For example:
+
+```
+title: Start
+speaker: Robin
+position: -416,112
+color: cyan
+---
+Robin: Hello, my name is Robin!
+
+[[Nice to meet you Robin!|NodeRobin2]]
+[[Goodbye.|NodeEnd]]
+===
+title: NodeRobin2
+speaker: Robin
+position: -216,112
+color: red
+---
+Robin: Nice to meet you too, how are you doing?
+
+[[I am fine and you?|NodeRobin3]]
+[[Goodbye.|NodeEnd]]
+===
+...
+```
+
 # Statements
 
 ## Basic
