@@ -12,7 +12,7 @@ We define the following terms
 * Reply - A possible reply that a user of the system can give.
 * Agent - A virtual speaker within a dialogue.
 
-# Node
+# Nodes
 A Node consists of two parts, a `header`, and a `body`. 
 
 ## Header
@@ -41,3 +41,23 @@ The body of a Node contains at least one Statement and zero or more Replies. A v
 `[[Goodbye.|NodeEnd]]`
 
 This Node defines a `Statement` "_Hello, my name is Robin!_", uttered by the `Agent` "_Robin_" and two possible `Reply` options. When a user selects "_Nice to meet you Robin!_" he will be forwarded to a `Node` labeled "`NodeRobin2`", and when he selects "_Goodbye._" he will be forwarded to the Node labeled "`NodeEnd`".
+
+# Statements
+
+## Basic
+In the end, all `Node`s should output something like this:
+
+`Robin: Hello, how are you?`
+
+## Including variables
+You can use variables within your statements. Variables start with a `$`-sign and end whenever there is a character other than `a-z A-Z 0-9`.
+
+`Robin: Hello $userFirstName, how are you?`
+
+## Including markup
+WOOL doesn't care about your markup, if you want to add HTML tags around text, please go ahead. The parser will ignore it.
+
+`Robin: Hello <b>$userFirstName</b>, how are you?`
+
+# Replies
+
