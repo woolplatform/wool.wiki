@@ -23,22 +23,22 @@ The header contains the following elements:
 
 An example of how this will be defined in `.wool` file is as follows:
 
-`title: Start`
-
-`speaker: Robin`
-
-`position: -416,112`
-
-`color: cyan`
+```
+title: Start
+speaker: Robin
+position: -416,112
+color: cyan
+```
 
 ## Body
 The body of a Node contains at least one Statement and zero or more Replies. A very basic example is given here.
 
-`Robin: Hello, my name is Robin!`
+```
+Robin: Hello, my name is Robin!
 
-`[[Nice to meet you Robin!|NodeRobin2]]`
-
-`[[Goodbye.|NodeEnd]]`
+[[Nice to meet you Robin!|NodeRobin2]]
+[[Goodbye.|NodeEnd]]
+```
 
 This Node defines a `Statement` "_Hello, my name is Robin!_", uttered by the `Agent` "_Robin_" and two possible `Reply` options. When a user selects "_Nice to meet you Robin!_" he will be forwarded to a `Node` labeled "`NodeRobin2`", and when he selects "_Goodbye._" he will be forwarded to the Node labeled "`NodeEnd`".
 
@@ -74,6 +74,11 @@ WOOL supports if-then-else statements, nested if you really have to. The simple 
 ```
 <<if $dayPart == "Morning" >>
    Robin: Good morning ladies and gentlemen!
+<<elseif $dayPart == "Afternoon" >>
+   Robin: Good afternoon peoples!
+<<else>>
+    Robin: Good evening everyone!
+<<endif>>
 ```
 
 
