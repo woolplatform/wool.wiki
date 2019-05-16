@@ -21,9 +21,14 @@ The header contains the following elements:
 * `speaker` - a `String` that defines the name of the `Agent` speaking in this `Node`.
 * `optionalTags` - a set of <`String`,`String`> pairs that define optional, additional tags for this node.
 
+An example of how this will be defined in `.wool` file is as follows:
+
 `title: Start`
+
 `speaker: Robin`
+
 `position: -416,112`
+
 `color: cyan`
 
 ## Body
