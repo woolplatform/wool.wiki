@@ -82,6 +82,23 @@ A series of WOOL Nodes is called a WOOL Dialogue. The following rules apply to W
     * ~~my.dialogue.wool~~
     * ~~mydialogue.wool.txt~~
 
+## Ending a dialogue
+There are two ways a WOOL dialogue can end:
+* The user doesn't have any `Reply` options in the `Node` (the `Agent` has the last say).
+* The user chooses a `Reply` option that leads to a `Node` with `title` "End" (user has the last say).
+
+Example 1:
+```
+Robin: It was nice talking to you, bye!
+```
+
+Example 2:
+```
+Robin: Do you have any other questions?
+
+[[I have nothing left to say.|End]]
+```
+
 # Statements
 
 ## Basic
@@ -138,7 +155,6 @@ WOOL also supports nesting these if-statements, if you really have to:
 Sometimes you might want to couple some event or action to a statement uttered by a speaker. WOOL supports specifically images, video or generic actions.
 
 The image example:
-
 ```
 Robin: And here you can see a picture of a dog.
 <<action type="image" value="dog.png">>
@@ -198,6 +214,8 @@ The general format of this statement is: (optional)`beforeText`, `InputStatement
 Also supported is numeric input:
 
 `[[I am <<input type="numeric" value="$userAge" min="0" max="120">> years old.|RobinInputGiven]]`
+
+In both cases the `min` and `max` parameters are optional (you can have none, either, or both).
 
 ## Setting variables in replies
 Yes, that's something you can do as well, as such:
