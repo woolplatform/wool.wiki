@@ -174,10 +174,11 @@ Robin: I would like to show you this cool video I found.
 And the "generic action" example:
 ```
 Robin: Let me show you something in this book I found.
-<<action type="generic" value="OPEN_RECIPE_BOOK">>
+<<action type="generic" value="OPEN_RECIPE_BOOK" parameters="blue,10,The Recipe Book">>
 ```
 
-In this last example, the contents of the `value` parameter are completely up to you, and up to the user interface developer to interpret.
+In this last example, the contents of the `value` parameter are completely up to you, and up to the user interface developer to interpret. Optionally you can pass parameters along with the action, using the `parameters` tag.
+
 
 # Replies
 Every `Node` can define zero or more (indefinite, but please consult your UI designer) `Reply` options, the different types are defined below.
