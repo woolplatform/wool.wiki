@@ -99,9 +99,9 @@ WOOL doesn't care about your markup, if you want to add HTML tags around text, p
 WOOL supports if-then-else statements. The simple example:
 
 ```
-<<if $dayPart == "Morning" >>
+<<if dayPart == "Morning" >>
    Robin: Good morning ladies and gentlemen!
-<<elseif $dayPart == "Afternoon" >>
+<<elseif dayPart == "Afternoon" >>
    Robin: Good afternoon peoples!
 <<else>>
     Robin: Good evening everyone!
@@ -111,13 +111,13 @@ WOOL supports if-then-else statements. The simple example:
 WOOL also supports nesting these if-statements, if you really have to:
 
 ```
-<<if $dayPart == "Morning" >>
-    <<if $userFriendly == true>>
+<<if dayPart == "Morning" >>
+    <<if userFriendly == true>>
         Robin: Good morning, sir! How are you today.
     <<else>>
         Robin: Mornin'.
     <<endif>>
-<<elseif $dayPart == "Afternoon" >>
+<<elseif dayPart == "Afternoon" >>
    ...
 ```
 
