@@ -79,8 +79,8 @@ A series of WOOL Nodes is called a WOOL Dialogue. The following rules apply to W
      * my_dialogue-1.wool
      * 123dialogue_for-Robin.wool
   * Invalid Examples:
-    * my.dialogue.wool
-    * mydialogue.wool.txt
+    * ~~my.dialogue.wool~~
+    * ~~mydialogue.wool.txt~~
 
 # Statements
 
