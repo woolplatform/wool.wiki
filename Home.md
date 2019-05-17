@@ -68,6 +68,19 @@ Robin: Nice to meet you too, how are you doing?
 ===
 ...
 ```
+## WOOL Dialogues
+A series of WOOL Nodes is called a WOOL Dialogue. The following rules apply to WOOL Dialogues:
+* All Node title's must be unique within a WOOL Dialogue.
+* There must be one Node with the title "Start" (this is the default starting point of the dialogue).
+* WOOL Dialogue files may contain letters, numbers, dashes and underscores, and end with .wool
+  * Valid Examples:
+     * mydialogue.wool
+     * my-dialogue.wool
+     * my_dialogue-1.wool
+     * 123dialogue_for-Robin.wool
+  * Invalid Examples:
+    * my.dialogue.wool
+    * mydialogue.wool.txt
 
 # Statements
 
