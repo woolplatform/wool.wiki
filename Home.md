@@ -113,12 +113,12 @@ You can use variables within your statements. Variables start with a `$`-sign an
 
 ## Setting variables
 Now where does that variable come from you might ask? WOOL allows you to set variables through a specific type of statement:
+```
+<<set $userFirstName to "Bob">>
 
-`<<set $userFirstName to Bob>>`
-
-or, when your value has to contain spaces, surround it with quotes:
-
-`<<set $greetingText to "Good morning U.S.A!">>`
+<<set $greetingText to "Good morning U.S.A!">>
+```
+Notice that in both cases, the value should be surrounded by quotes (").
 
 ## Including markup
 WOOL doesn't care about your markup, if you want to add HTML tags around text, please go ahead. The parser will ignore it.
@@ -129,9 +129,9 @@ WOOL doesn't care about your markup, if you want to add HTML tags around text, p
 WOOL supports if-then-else statements. The simple example:
 
 ```
-<<if dayPart == "Morning" >>
+<<if $dayPart == "Morning" >>
    Robin: Good morning ladies and gentlemen!
-<<elseif dayPart == "Afternoon" >>
+<<elseif $dayPart == "Afternoon" >>
    Robin: Good afternoon peoples!
 <<else>>
     Robin: Good evening everyone!
@@ -141,15 +141,20 @@ WOOL supports if-then-else statements. The simple example:
 WOOL also supports nesting these if-statements, if you really have to:
 
 ```
-<<if dayPart == "Morning" >>
-    <<if userFriendly == true>>
+<<if $dayPart == "Morning" >>
+    <<if $userFriendly == true>>
         Robin: Good morning, sir! How are you today.
     <<else>>
         Robin: Mornin'.
     <<endif>>
-<<elseif dayPart == "Afternoon" >>
+<<elseif $dayPart == "Afternoon" >>
    ...
 ```
+Note that in the case of boolean variables (`$userFriendly`), you can leave out the " == true" part. E.g. the following is valid and will work as expected if $userFriendly is an actual boolean value:
+
+`<<if $userFriendly>>` 
+
+However, if `$userFriendly` is actually a `String` with value "No, he is not friendly.", this expression will still evaluate to `true`.
 
 ## User Interface Actions
 Sometimes you might want to couple some event or action to a statement uttered by a speaker. WOOL supports specifically images, video or generic actions.
