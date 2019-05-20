@@ -171,10 +171,24 @@ Robin: I would like to show you this cool video I found.
 <<action type="video" value="https://www.youtube.com/watch?v=dQw4w9WgXcQ">>
 ```
 
-And the "generic action" example:
+The "generic action" example:
 ```
 Robin: Let me show you something in this book I found.
-<<action type="generic" value="OPEN_RECIPE_BOOK" parameters="blue,10,The Recipe Book">>
+<<action type="generic" value="OPEN_RECIPE_BOOK">>
+```
+
+An example with specified `delay`:
+```
+Robin: Okay, I'll take you to the puzzle game, just a second...
+<<action type="generic" value="LAUNCH_PUZZLE_GAME" delay="10">>
+```
+In this example, the `delay` parameter defines that the action should be executed with some delay (whether you interpret this as 10 seconds, 10 milliseconds or 10 days is up to your UI developer).
+
+Finally, you may want to add some other parameters, so as long as you don't call them `type`, `value` or `delay` you should be fine:
+
+```
+Robin: Okay, I'll take you to the puzzle game, just a second...
+<<action type="generic" value="LAUNCH_PUZZLE_GAME" delay="10" difficulty="medium" background-color="#0000FF", num_players="2">>
 ```
 
 In this last example, the contents of the `value` parameter are completely up to you, and up to the user interface developer to interpret. Optionally you can pass parameters along with the action, using the `parameters` tag.
