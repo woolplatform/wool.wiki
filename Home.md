@@ -102,7 +102,7 @@ Robin: Do you have any other questions?
 WOOL Supports line-comments, everything after a double-slash `//` is considered a comment:
 
 ```
-Robin: Thank you very much. // Note: thanks the user for the gift.
+Robin: Thank you very much. // Note: thank the user for the gift.
 
 // If it was a nice gift...
 <<if $giftNice >>
