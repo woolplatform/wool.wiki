@@ -34,7 +34,7 @@ color: cyan
 The body of a Node contains at least one Statement and zero or more Replies. A very basic example is given here.
 
 ```
-Robin: Hello, my name is Robin!
+Hello, my name is Robin!
 
 [[Nice to meet you Robin!|NodeRobin2]]
 [[Goodbye.|NodeEnd]]
@@ -51,7 +51,7 @@ speaker: Robin
 position: -416,112
 color: cyan
 ---
-Robin: Hello, my name is Robin!
+Hello, my name is Robin!
 
 [[Nice to meet you Robin!|NodeRobin2]]
 [[Goodbye.|NodeEnd]]
@@ -61,7 +61,7 @@ speaker: Robin
 position: -216,112
 color: red
 ---
-Robin: Nice to meet you too, how are you doing?
+Nice to meet you too, how are you doing?
 
 [[I am fine and you?|NodeRobin3]]
 [[Goodbye.|NodeEnd]]
@@ -89,12 +89,12 @@ There are two ways a WOOL dialogue can end:
 
 Example 1:
 ```
-Robin: It was nice talking to you, bye!
+It was nice talking to you, bye!
 ```
 
 Example 2:
 ```
-Robin: Do you have any other questions?
+Do you have any other questions?
 
 [[I have nothing left to say.|End]]
 ```
@@ -114,12 +114,12 @@ Robin: Thank you very much. // Note: thank the user for the gift.
 ## Basic
 In the end, all `Node`s should output something like this:
 
-`Robin: Hello, how are you?`
+`Hello, how are you?`
 
 ## Including variables
 You can use variables within your statements. Variables start with a `$`-sign and end whenever there is a character other than `a-z A-Z 0-9`. Don't use special characters including `-` or `_` within variable names okay? Just... don't.
 
-`Robin: Hello $userFirstName, how are you?`
+`Hello $userFirstName, how are you?`
 
 ## Setting variables
 Now where does that variable come from you might ask? WOOL allows you to set variables through a specific type of statement:
@@ -133,18 +133,18 @@ Notice that in both cases, the value should be surrounded by quotes (").
 ## Including markup
 WOOL doesn't care about your markup, if you want to add HTML tags around text, please go ahead. The parser will ignore it.
 
-`Robin: Hello <b>$userFirstName</b>, how are you?`
+`Hello <b>$userFirstName</b>, how are you?`
 
 ## Conditionals
 WOOL supports if-then-else statements. The simple example:
 
 ```
 <<if $dayPart == "Morning" >>
-   Robin: Good morning ladies and gentlemen!
+   Good morning ladies and gentlemen!
 <<elseif $dayPart == "Afternoon" >>
-   Robin: Good afternoon peoples!
+   Good afternoon peoples!
 <<else>>
-    Robin: Good evening everyone!
+   Good evening everyone!
 <<endif>>
 ```
 
@@ -153,9 +153,9 @@ WOOL also supports nesting these if-statements, if you really have to:
 ```
 <<if $dayPart == "Morning" >>
     <<if $userFriendly == true>>
-        Robin: Good morning, sir! How are you today.
+        Good morning, sir! How are you today.
     <<else>>
-        Robin: Mornin'.
+        Mornin'.
     <<endif>>
 <<elseif $dayPart == "Afternoon" >>
    ...
@@ -171,25 +171,25 @@ Sometimes you might want to couple some event or action to a statement uttered b
 
 The image example:
 ```
-Robin: And here you can see a picture of a dog.
+And here you can see a picture of a dog.
 <<action type="image" value="dog.png">>
 ```
 
 The video example:
 ```
-Robin: I would like to show you this cool video I found.
+I would like to show you this cool video I found.
 <<action type="video" value="https://www.youtube.com/watch?v=dQw4w9WgXcQ">>
 ```
 
 The "generic action" example:
 ```
-Robin: Let me show you something in this book I found.
+Let me show you something in this book I found.
 <<action type="generic" value="OPEN_RECIPE_BOOK">>
 ```
 
 An example with specified `delay`:
 ```
-Robin: Okay, I'll take you to the puzzle game, just a second...
+Okay, I'll take you to the puzzle game, just a second...
 <<action type="generic" value="LAUNCH_PUZZLE_GAME" delay="10">>
 ```
 In this example, the `delay` parameter defines that the action should be executed with some delay (whether you interpret this as 10 seconds, 10 milliseconds or 10 days is up to your UI developer).
@@ -197,7 +197,7 @@ In this example, the `delay` parameter defines that the action should be execute
 Finally, you may want to add some other parameters, so as long as you don't call them `type`, `value` or `delay` you should be fine:
 
 ```
-Robin: Okay, I'll take you to the puzzle game, just a second...
+Okay, I'll take you to the puzzle game, just a second...
 <<action type="generic" value="LAUNCH_PUZZLE_GAME" delay="10" difficulty="medium" background-color="#0000FF", num_players="2">>
 ```
 
@@ -222,7 +222,7 @@ You can leave out the statement, but you can only have one of these:
 This should allow your user to go to the `NodeConfirm` node when selecting e.g. a default "Continue" button, or automatically after some time (up to you UI design). As said, and as obvious, you can not have two of these options in the same `Node`, but you can mix them with Basic replies, as so:
 
 ```
-Robin: Would you like me to sign you up?
+Would you like me to sign you up?
 
 [[Yes, please do so!|Confirm]]
 [[No, let's not.|Cancel]]
@@ -233,7 +233,7 @@ Robin: Would you like me to sign you up?
 You can ask a user to input some text alongside a chosen reply using this syntax:
 
 ```
-Robin: What is your first name?
+What is your first name?
 
 [[None of your business Robin.|RobinInsulted]]
 [[My name is <<input type="text" value="$userFirstName" min="5" max="30">>, why do you ask?|RobinInputGiven]]
@@ -251,7 +251,7 @@ In both cases the `min` and `max` parameters are optional (you can have none, ei
 Yes, that's something you can do as well, as such:
 
 ```
-Robin: Do you prefer meat or fish?
+Do you prefer meat or fish?
 
 [[Meat please.|NodeMeat|<<set $likesMeat = true>>]]
 [[Fish for me.|NodeFish|<<set $likesFish = true>>]]
@@ -261,7 +261,7 @@ Robin: Do you prefer meat or fish?
 There's only so much you want to put into one WOOL dialogue definition before you start losing track (and/or sanity), so WOOL allows you to link between different dialogue definitions, like so:
 
 ```
-Robin: What should we talk about now?
+What should we talk about now?
 
 [[Know anything about cars?|CarsDialogue.Start]]
 [[What about fishing?|FishingDialogue.Start]]
