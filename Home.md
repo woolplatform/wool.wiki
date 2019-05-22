@@ -124,9 +124,9 @@ You can use variables within your statements. Variables start with a `$`-sign an
 ## Setting variables
 Now where does that variable come from you might ask? WOOL allows you to set variables through a specific type of statement:
 ```
-<<set $userFirstName to "Bob">>
+<<set $userFirstName = "Bob">>
 
-<<set $greetingText to "Good morning U.S.A!">>
+<<set $greetingText = "Good morning U.S.A!">>
 ```
 Notice that in both cases, the value should be surrounded by quotes (").
 
@@ -253,8 +253,8 @@ Yes, that's something you can do as well, as such:
 ```
 Robin: Do you prefer meat or fish?
 
-[[Meat please.|NodeMeat|<<set $likesMeat to true>>]]
-[[Fish for me.|NodeFish|<<set $likesFish to true>>]]
+[[Meat please.|NodeMeat|<<set $likesMeat = true>>]]
+[[Fish for me.|NodeFish|<<set $likesFish = true>>]]
 ```
 
 ## Linking to other dialogues
