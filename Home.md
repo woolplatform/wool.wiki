@@ -257,6 +257,13 @@ Do you prefer meat or fish?
 [[Fish for me.|NodeFish|<<set $likesFish = true>>]]
 ```
 
+## Linking actions to replies
+Just like you are able to link a `set-statement` to a reply, you can also add `action-statements` to replies, like so:
+
+```
+[[Please show me the recipes.|RecipesStart|<<action type="generic" value="OPEN_RECIPE_BOOK">>]]
+```
+
 ## Linking to other dialogues
 There's only so much you want to put into one WOOL dialogue definition before you start losing track (and/or sanity), so WOOL allows you to link between different dialogue definitions, like so:
 
