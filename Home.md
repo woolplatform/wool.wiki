@@ -257,7 +257,7 @@ Do you prefer meat or fish?
 [[Fish for me.|NodeFish|<<set $likesFish = true>>]]
 ```
 
-## Linking actions to replies
+## Adding actions to replies
 Just like you are able to link a `set-statement` to a reply, you can also add `action-statements` to replies, like so:
 
 ```
