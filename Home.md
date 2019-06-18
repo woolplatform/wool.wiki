@@ -121,9 +121,6 @@ You can use variables within your statements. Variables start with a `$` sign, f
 
 `Hello $userFirstName, how are you?`
 
-## Special characters
-What if you actually want to include a `$` character in your text. If it's not followed by `A-Z a-z`, you can just type `$`. But otherwise you can escape it with a backslash: `\$`. And to include a backslash? Just escape it with another backslash: `\\`. In fact you can escape any character with `\` and it will not be treated as a special character. Some more examples: `\<` `\>` `\[` `\]`
-
 ## Setting variables
 Now where does that variable come from you might ask? WOOL allows you to set variables through a specific type of statement:
 ```
@@ -132,6 +129,9 @@ Now where does that variable come from you might ask? WOOL allows you to set var
 <<set $greetingText = "Good morning U.S.A!">>
 ```
 Notice that in both cases, the value should be surrounded by quotes (").
+
+## Special characters
+What if you actually want to include a `$` character in your text. If it's not followed by `A-Z a-z`, you can just type `$`. But otherwise you can escape it with a backslash: `\$`. And to include a backslash? Just escape it with another backslash: `\\`. In fact you can escape any character with `\` and it will not be treated as a special character. Some more examples: `\<` `\>` `\[` `\]`
 
 ## Including markup
 WOOL doesn't care about your markup, if you want to add HTML tags around text, please go ahead. The parser will ignore it.
