@@ -117,9 +117,12 @@ In the end, all `Node`s should output something like this:
 `Hello, how are you?`
 
 ## Including variables
-You can use variables within your statements. Variables start with a `$`-sign and end whenever there is a character other than `a-z A-Z 0-9`. Don't use special characters including `-` or `_` within variable names okay? Just... don't.
+You can use variables within your statements. Variables start with a `$` sign, followed by one of `A-Z a-z` and then any number of `a-z A-Z 0-9`. Don't use special characters including `-` or `_` within variable names okay? Just... don't.
 
 `Hello $userFirstName, how are you?`
+
+## Special characters
+What if you actually want to include a `$` character in your text. If it's not followed by `A-Z a-z`, you can just type `$`. But otherwise you can escape it with a backslash: `\$`. And to include a backslash? Just escape it with another backslash: `\\`. In fact you can escape any character with `\` and it will not be treated as a special character.
 
 ## Setting variables
 Now where does that variable come from you might ask? WOOL allows you to set variables through a specific type of statement:
