@@ -11,8 +11,7 @@ The WOOL repository consists of three parts:
 # Language Definition
 A WOOL dialogue definition is essentially a definition of a series of dialogue steps (that we refer to as _nodes_) linked together through user replies.
 
-## Glossary
-We define the following terms
+We define the following terms:
 * Node - A dialogue step that contains one Statement and a one or more Replies.
 * Statement - Something an agent says.
 * Reply - A possible reply that a user of the system can give.
@@ -36,7 +35,7 @@ position: -416,112
 color: cyan
 ```
 
-## Body
+### Body
 The body of a Node contains at least one Statement and zero or more Replies. A very basic example is given here.
 
 ```
@@ -48,7 +47,7 @@ Hello, my name is Robin!
 
 This Node defines a `Statement` "_Hello, my name is Robin!_", uttered by the `Agent` "_Robin_" and two possible `Reply` options. When a user selects "_Nice to meet you Robin!_" he will be forwarded to a `Node` labeled "`NodeRobin2`", and when he selects "_Goodbye._" he will be forwarded to the Node labeled "`NodeEnd`".
 
-## File Format
+### File Format
 A .wool files consists of a list of concatenated `Nodes` separated by `===` markers. The header and body of the node are separated by the `---` line. For example:
 
 ```
@@ -74,7 +73,7 @@ Nice to meet you too, how are you doing?
 ===
 ...
 ```
-## WOOL Dialogues
+### WOOL Dialogues
 A series of WOOL Nodes is called a WOOL Dialogue. The following rules apply to WOOL Dialogues:
 * All Node title's must be unique within a WOOL Dialogue.
 * There must be one Node with the title "Start" (this is the default starting point of the dialogue).
@@ -88,7 +87,7 @@ A series of WOOL Nodes is called a WOOL Dialogue. The following rules apply to W
     * ~~my.dialogue.wool~~
     * ~~mydialogue.wool.txt~~
 
-## Ending a dialogue
+### Ending a dialogue
 There are two ways a WOOL dialogue can end:
 * The user doesn't have any `Reply` options in the `Node` (the `Agent` has the last say).
 * The user chooses a `Reply` option that leads to a `Node` with `title` "End" (user has the last say).
@@ -104,7 +103,7 @@ Do you have any other questions?
 
 [[I have nothing left to say.|End]]
 ```
-# Comments
+## Comments
 WOOL Supports line-comments, everything after a double-slash `//` is considered a comment:
 
 ```
@@ -115,19 +114,19 @@ Robin: Thank you very much. // Note: thank the user for the gift.
    ...
 ```
 
-# Statements
+## Statements
 
-## Basic
+### Basic
 In the end, all `Node`s should output something like this:
 
 `Hello, how are you?`
 
-## Including variables
+### Including variables
 You can use variables within your statements. Variables start with a `$` sign, followed by one of `A-Z a-z` and then any number of `a-z A-Z 0-9`. Don't use special characters including `-` or `_` within variable names okay? Just... don't.
 
 `Hello $userFirstName, how are you?`
 
-## Setting variables
+### Setting variables
 Now where does that variable come from you might ask? WOOL allows you to set variables through a specific type of statement:
 ```
 <<set $userFirstName = "Bob">>
@@ -136,15 +135,15 @@ Now where does that variable come from you might ask? WOOL allows you to set var
 ```
 Notice that in both cases, the value should be surrounded by quotes (").
 
-## Special characters
+### Special characters
 What if you actually want to include a `$` character in your text. If it's not followed by `A-Z a-z`, you can just type `$`. But otherwise you can escape it with a backslash: `\$`. And to include a backslash? Just escape it with another backslash: `\\`. In fact you can escape any character with `\` and it will not be treated as a special character. Some more examples: `\<` `\>` `\[` `\]`
 
-## Including markup
+### Including markup
 WOOL doesn't care about your markup, if you want to add HTML tags around text, please go ahead. The parser will ignore it.
 
 `Hello <b>$userFirstName</b>, how are you?`
 
-## Conditionals
+### Conditionals
 WOOL supports if-then-else statements. The simple example:
 
 ```
@@ -175,7 +174,7 @@ Note that in the case of boolean variables (`$userFriendly`), you can leave out 
 
 However, if `$userFriendly` is actually a `String` with value "No, he is not friendly.", this expression will still evaluate to `true`.
 
-## User Interface Actions
+### User Interface Actions
 Sometimes you might want to couple some event or action to a statement uttered by a speaker. WOOL supports specifically images, video or generic actions.
 
 The image example:
@@ -213,17 +212,17 @@ Okay, I'll take you to the puzzle game, just a second...
 In this last example, the contents of the `value` parameter are completely up to you, and up to the user interface developer to interpret. Optionally you can pass parameters along with the action, using the `parameters` tag.
 
 
-# Replies
+## Replies
 Every `Node` can define zero or more (indefinite, but please consult your UI designer) `Reply` options, the different types are defined below.
 
-## Basic
+### Basic
 The standard Reply option defines a "Statement" and "Node Pointer":
 
 `[[Are you sure, Robin?|NodeConfirm]]`
 
 The user should be forwarded to the `Node` labeled `NodeConfirm` when selecting the "_Are you sure, Robin?_" option.
 
-## Auto-forward Replies
+### Auto-forward Replies
 You can leave out the statement, but you can only have one of these:
 
 `[[NodeConfirm]]`
@@ -238,7 +237,7 @@ Would you like me to sign you up?
 [[UserInDoubt]]
 ```
 
-## Input Replies
+### Input Replies
 You can ask a user to input some text alongside a chosen reply using this syntax:
 
 ```
@@ -256,7 +255,7 @@ Also supported is numeric input:
 
 In both cases the `min` and `max` parameters are optional (you can have none, either, or both).
 
-## Setting variables in replies
+### Setting variables in replies
 Yes, that's something you can do as well, as such:
 
 ```
@@ -266,14 +265,14 @@ Do you prefer meat or fish?
 [[Fish for me.|NodeFish|<<set $likesFish = true>>]]
 ```
 
-## Adding actions to replies
+### Adding actions to replies
 Just like you are able to link a `set-statement` to a reply, you can also add `action-statements` to replies, like so:
 
 ```
 [[Please show me the recipes.|RecipesStart|<<action type="generic" value="OPEN_RECIPE_BOOK">>]]
 ```
 
-## Linking to other dialogues
+### Linking to other dialogues
 There's only so much you want to put into one WOOL dialogue definition before you start losing track (and/or sanity), so WOOL allows you to link between different dialogue definitions, like so:
 
 ```
