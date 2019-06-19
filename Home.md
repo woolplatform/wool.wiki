@@ -18,10 +18,10 @@ We define the following terms
 * Reply - A possible reply that a user of the system can give.
 * Agent - A virtual speaker within a dialogue.
 
-# Nodes
+## Nodes
 A Node consists of two parts, a `header`, and a `body`. 
 
-## Header
+### Header
 The header contains the following elements:
 * `title` - a `String` that uniquely identifies this `Node` within this `WoolDialogue`.
 * `speaker` - a `String` that defines the name of the `Agent` speaking in this `Node`.
