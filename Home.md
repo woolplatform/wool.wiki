@@ -2,6 +2,12 @@
 
 WOOL is a dialogue specification language and accompanying set of tools that allows you to quickly and dynamically script dialogues between characters and embed them within your application with ease.
 
+# The Repository
+The WOOL repository consists of three parts:
+* java - contains the core Java library for reading, and executing .wool scripts.
+* test-dialogues - contains various test .wool scripts with increasing level of complexity.
+* wooleditor - contains the web-based editor for .wool scripts (based on the Yarn Editor).
+
 # Language Definition
 A WOOL dialogue definition is essentially a definition of a series of dialogue steps (that we refer to as _nodes_) linked together through user replies.
 
