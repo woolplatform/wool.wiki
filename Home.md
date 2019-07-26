@@ -1,4 +1,4 @@
-![WOOL Logo](http://wool.council-of-coaches.eu/wool-logo.png)
+![WOOL Logo](https://www.council-of-coaches.eu/wool/wool-logo-notext.png)
 
 WOOL is a dialogue specification language and accompanying set of tools that allows you to quickly and dynamically script dialogues between characters and embed them within your application with ease.
 
