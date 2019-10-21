@@ -119,7 +119,10 @@ In the end, all `Node`s should output something like this:
 `Hello, how are you?`
 
 ### Including variables
-You can use variables within your statements. Variables start with a `$` sign, followed by one of `A-Z a-z` and then any number of `a-z A-Z 0-9` or `_`. In short: start with a letter, then use letters, numbers or underscores.
+You can use variables within your statements. Variables start with a `$` sign, followed by one of `A-Z a-z` and then any number of `a-z A-Z 0-9` or `_`. In short: start with a letter, then use letters, numbers or underscores, for example:
+* `$variableName`
+* `$variable_name`
+* `$var123`
 
 `Hello $userFirstName, how are you?`
 
