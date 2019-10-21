@@ -124,10 +124,12 @@ You can use variables within your statements. Variables start with a `$` sign, f
 * `$variable_name`
 * `$var123`
 
+These variables can be used within statements to inject their values into a sentence, like so:
+
 `Hello $userFirstName, how are you?`
 
 ### Setting variables
-Now where does that variable come from you might ask? WOOL allows you to set variables through a specific type of statement:
+WOOL allows you to set variables through a specific type of statement:
 ```
 <<set $userFirstName = "Bob">>
 
