@@ -83,9 +83,6 @@ A series of WOOL Nodes is called a WOOL Dialogue. The following rules apply to W
      * my-dialogue.wool
      * my_dialogue-1.wool
      * 123dialogue_for-Robin.wool
-  * Invalid Examples:
-    * ~~my.dialogue.wool~~
-    * ~~mydialogue.wool.txt~~
 
 ### Ending a dialogue
 There are two ways a WOOL dialogue can end:
@@ -122,7 +119,7 @@ In the end, all `Node`s should output something like this:
 `Hello, how are you?`
 
 ### Including variables
-You can use variables within your statements. Variables start with a `$` sign, followed by one of `A-Z a-z` and then any number of `a-z A-Z 0-9`. Don't use special characters including `-` or `_` within variable names okay? Just... don't.
+You can use variables within your statements. Variables start with a `$` sign, followed by one of `A-Z a-z` and then any number of `a-z A-Z 0-9` or `_`. In short: start with a letter, then use letters, numbers or underscores.
 
 `Hello $userFirstName, how are you?`
 
