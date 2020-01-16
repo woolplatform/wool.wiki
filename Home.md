@@ -240,7 +240,7 @@ Would you like me to sign you up?
 ```
 
 ### Input Replies
-You can ask a user to input some text alongside a chosen reply using this syntax:
+You can ask a user to add various types of input alongside a chosen reply. The easiest way is just some text input:
 
 ```
 What is your first name?
@@ -251,11 +251,22 @@ What is your first name?
 
 The general format of this statement is: (optional)`beforeText`, `InputStatement`, (optional)`afterText`.
 
-Also supported is numeric input:
+Very similar is numeric input:
 
 `[[I am <<input type="numeric" value="$userAge" min="0" max="120">> years old.|RobinInputGiven]]`
 
 In both cases the `min` and `max` parameters are optional (you can have none, either, or both).
+
+Then we support time input in hours and minutes:
+
+`[[I ate my breakfast at <<input type="time" value="$breakfastTime" granularityMinutes="15" startTime="09:00" minTime="06:00" maxTime="12:00">> this morning.|BreakfastTimeGiven]]`
+
+This results in variable $breakfastTime being to something like "07:45". There are four optional parameters:
+
+* granularityMinutes: In the example this is 15, meaning that you can enter 00, 15, 30 or 45. You can use any value between 1 and 60. The default is 1.
+* startTime: The time that the input widget should show initially. For example "09:00", but you can also write "now", or even a variable: "$breakfastTimeYesterday". If you leave it out, then the input widget will be empty initially.
+* minTime: The minimum time that the user can enter. The default is "00:00".
+* maxTime: The maximum time that the user can enter. The default is "23:59".
 
 ### Setting variables in replies
 Yes, that's something you can do as well, as such:
