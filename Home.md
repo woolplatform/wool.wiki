@@ -261,10 +261,10 @@ Then we support time input in hours and minutes:
 
 `[[I ate my breakfast at <<input type="time" value="$breakfastTime" granularityMinutes="15" startTime="09:00" minTime="06:00" maxTime="12:00">> this morning.|BreakfastTimeGiven]]`
 
-This results in variable $breakfastTime being to something like "07:45". There are four optional parameters:
+This results in variable $breakfastTime being set to something like "07:45". There are four optional parameters:
 
 * granularityMinutes: In the example this is 15, meaning that you can enter 00, 15, 30 or 45. You can use any value between 1 and 60. The default is 1.
-* startTime: The time that the input widget should show initially. For example "09:00", but you can also write "now", or even a variable: "$breakfastTimeYesterday". If you leave it out, then the input widget will be empty initially.
+* startTime: The time that the input widget should show initially. For example "09:00", but you can also write "now", or even a variable: "$breakfastTimeYesterday". If you leave it out, then the input widget will start empty.
 * minTime: The minimum time that the user can enter. The default is "00:00".
 * maxTime: The maximum time that the user can enter. The default is "23:59".
 
