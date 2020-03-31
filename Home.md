@@ -157,6 +157,7 @@ WOOL supports if-then-else statements. The simple example:
    Good evening everyone!
 <<endif>>
 ```
+Please note that "`==`" is treated as _strictly-equals_.
 
 WOOL also supports nesting these if-statements, if you really have to:
 
