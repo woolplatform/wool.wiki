@@ -21,18 +21,22 @@ We define the following terms:
 A Node consists of two parts, a `header`, and a `body`. 
 
 ### Header
-The header contains the following elements:
+The header consists of a series of lines, each with a `Key: Value` pair. Required key-value pairs are:
 * `title` - a `String` that uniquely identifies this `Node` within this `WoolDialogue`.
 * `speaker` - a `String` that defines the name of the `Agent` speaking in this `Node`.
-* `optionalTags` - a set of <`String`,`String`> pairs that define optional, additional tags for this node.
 
-An example of how this will be defined in `.wool` file is as follows:
+Additionally, the Wool editor uses the following additional tags:
+
+* `colorID` - a number between 0 and 9 specifying a colour.  This is also used by the viewer to allow multiple backgrounds, one for each colorID.
+* `position` - used to position the nodes in the editor.
+
+An example of what this looks like in a `.wool` file:
 
 ```
 title: Start
 speaker: Robin
 position: -416,112
-color: cyan
+colorID: 3
 ```
 
 ### Body
