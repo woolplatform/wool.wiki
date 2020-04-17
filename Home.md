@@ -136,10 +136,9 @@ WOOL allows you to set variables using the `<<set>>` statement:
 <<set $hasReplied = true>>
 
 <<set $points = $points + 1>>
-
 <<set $name = $firstname + " " + $lastname>>
 <<set $string = "String" + 12345>> // $string is set to "String12345"
-<<set $string = 1 + 2 + "3">> // $string is set to "33", is parsed from left to right
+<<set $string = 1 + 2 + "3">> // is parsed from left to right, $string = "33"
 <<set $string = 1 + (2 + "3")>> // using brackets, resulting in $string = "15"
 ```
 
