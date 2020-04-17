@@ -129,7 +129,7 @@ These variables can be used within statements to inject their values into a sent
 `Hello $userFirstName, how are you?`
 
 ### Setting variables
-WOOL allows you to set variables using the <<set>> statement:
+WOOL allows you to set variables using the \<\<set\>\> statement:
 ```
 <<set $userFirstName = "Bob">>
 <<set $points = 0>>
@@ -139,8 +139,8 @@ WOOL allows you to set variables using the <<set>> statement:
 
 <<set $name = $firstname + " " + $lastname>>
 <<set $string = "String" + 12345>> // $string is set to "String12345"
-<<set $string = 1 + 2 + "3">> // $string is set to "33", due to parsing from left to right
-<<set $string = 1 + (2 + "3")>> // using brackets is allowed, $string is set to "15"
+<<set $string = 1 + 2 + "3">> // $string is set to "33", is parsed from left to right
+<<set $string = 1 + (2 + "3")>> // using brackets, resulting in $string = "15"
 ```
 
 ### Special characters
