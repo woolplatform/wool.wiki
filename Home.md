@@ -132,14 +132,16 @@ These variables can be used within statements to inject their values into a sent
 WOOL allows you to set variables using the <<set>> statement:
 ```
 <<set $userFirstName = "Bob">>
-
-<<set $greetingText = "Good morning U.S.A!">>
+<<set $points = 0>>
+<<set $hasReplied = true>>
 
 <<set $points = $points + 1>>
 
 <<set $name = $firstname + " " + $lastname>>
+<<set $string = "String" + 12345>> // $string is set to "String12345"
+<<set $string = 1 + 2 + "3">> // $string is set to "33", due to parsing from left to right
+<<set $string = 1 + (2 + "3")>> // using brackets is allowed, $string is set to "15"
 ```
-The <<set>> statement supports both string and numeric expressions.
 
 ### Special characters
 What if you actually want to include a `$` character in your text. If it's not followed by `A-Z a-z`, you can just type `$`. But otherwise you can escape it with a backslash: `\$`. And to include a backslash? Just escape it with another backslash: `\\`. In fact you can escape any character with `\` and it will not be treated as a special character. Some more examples: `\<<` `\>>` `\[[` `\]]`
