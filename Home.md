@@ -134,6 +134,10 @@ WOOL allows you to set variables through a specific type of statement:
 <<set $userFirstName = "Bob">>
 
 <<set $greetingText = "Good morning U.S.A!">>
+
+<<set $points = $points + 1>>
+
+<<set $name = $firstname + " " + $lastname>>
 ```
 Notice that in both cases, the value should be surrounded by quotes (").
 
