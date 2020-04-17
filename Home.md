@@ -22,10 +22,11 @@ A Node consists of two parts, a `header`, and a `body`.
 
 ### Header
 The header consists of a series of lines, each with a `Key: Value` pair. Required key-value pairs are:
+
 * `title` - a `String` that uniquely identifies this `Node` within this `WoolDialogue`.
 * `speaker` - a `String` that defines the name of the `Agent` speaking in this `Node`.
 
-Additionally, the Wool editor uses the following additional tags:
+You are free to define other key-value pairs. The Wool editor uses the following additional ones:
 
 * `colorID` - a number between 0 and 9 specifying a colour.  This is also used by the viewer to allow multiple backgrounds, one for each colorID.
 * `position` - used to position the nodes in the editor.
